@@ -304,13 +304,55 @@
           </div>
         </div>
 
-        <!-- Profile Pill (Tablet & Desktop) -->
-        <div class="hidden md:flex items-center gap-sm px-md py-xs rounded-full bg-on-primary/15 backdrop-blur-sm">
-          <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline">
-            <span class="text-label-lg">أ</span>
+        <!-- Profile Dropdown (Shown when Logged In on Tablet & Desktop) -->
+        <div id="header-profile-wrapper" class="hidden md:block relative">
+          <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="namaa-btn flex items-center gap-sm px-md py-xs rounded-full bg-on-primary/15 hover:bg-on-primary/25 backdrop-blur-sm border border-on-primary/20 text-on-primary transition-colors">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline">
+              <span class="user-initial-text text-label-lg">أ</span>
+            </div>
+            <span class="user-name-text font-label text-label-lg text-on-primary">عم أحمد</span>
+            <span id="profile-chevron" class="material-symbols-outlined text-title-md text-on-primary/80 transition-transform duration-150" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Profile Dropdown Menu -->
+          <div id="profile-dropdown" class="hidden absolute top-14 left-0 w-72 bg-surface-card text-on-surface border border-outline-variant rounded-xl shadow-xl p-md flex-col gap-xs z-50">
+            <div class="flex items-center gap-md p-sm pb-md mb-xs border-b border-outline-variant">
+              <div class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline shrink-0">
+                <span class="user-initial-text text-headline-md">أ</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="user-name-text font-title text-title-md text-on-surface truncate">عم أحمد</span>
+                <span class="user-meta-text font-body text-body-sm text-on-surface-variant truncate">مزارع موثق • الجيزة</span>
+              </div>
+            </div>
+
+            <button type="button" data-page="profile" class="page-switch-trigger w-full flex items-center gap-md px-md py-sm rounded-lg text-on-surface hover:bg-primary-container hover:text-primary font-label text-label-lg text-right transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span>
+              <span>الملف الشخصي وتعديل البيانات</span>
+            </button>
+            <button type="button" data-page="lands" class="page-switch-trigger w-full flex items-center gap-md px-md py-sm rounded-lg text-on-surface hover:bg-primary-container hover:text-primary font-label text-label-lg text-right transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+              <span>أراضي ومحاصيلي</span>
+            </button>
+            <button type="button" data-page="auth" class="page-switch-trigger w-full flex items-center gap-md px-md py-sm rounded-lg text-on-surface hover:bg-primary-container hover:text-primary font-label text-label-lg text-right transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">switch_account</span>
+              <span>صفحة تسجيل الدخول</span>
+            </button>
+
+            <div class="border-t border-outline-variant my-xs"></div>
+
+            <button type="button" class="logout-trigger w-full flex items-center gap-md px-md py-sm rounded-lg text-error hover:bg-error-container font-label text-label-lg text-right transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+              <span>تسجيل الخروج</span>
+            </button>
           </div>
-          <span class="font-label text-label-lg text-on-primary">عم أحمد</span>
         </div>
+
+        <!-- Login Button (Shown when Logged Out on Tablet & Desktop) -->
+        <button id="header-login-btn" type="button" data-page="auth" class="page-switch-trigger hidden namaa-btn items-center gap-xs px-lg py-sm rounded-full bg-on-primary/15 hover:bg-on-primary/25 backdrop-blur-sm border border-on-primary/30 text-on-primary font-label">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          <span class="text-label-lg">تسجيل الدخول</span>
+        </button>
 
         <!-- Ask Namaa CTA (Desktop & Tablet) -->
         <button type="button" data-page="ask" class="page-switch-trigger hidden sm:inline-flex namaa-btn namaa-gold-cta animate-breathe-glow items-center gap-xs bg-secondary hover:bg-secondary-container text-on-secondary px-lg py-sm rounded-full font-label">
@@ -328,18 +370,38 @@
     <!-- Mobile & Tablet Dropdown Menu -->
     <div id="mobile-menu-dropdown" class="hidden lg:hidden bg-[#164C2F]/95 backdrop-blur-md border-t border-on-primary/15 shadow-xl">
       <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col gap-sm">
-        <!-- Mobile User Profile Header -->
-        <div class="md:hidden flex items-center justify-between pb-md mb-xs border-b border-on-primary/15">
-          <div class="flex items-center gap-sm">
-            <div class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline">
-              <span class="text-label-lg">أ</span>
+        <!-- Mobile User Profile Header (When Logged In) -->
+        <div id="mobile-profile-section" class="flex flex-col gap-sm pb-md mb-xs border-b border-on-primary/15">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <div class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline">
+                <span class="user-initial-text text-label-lg">أ</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="user-name-text font-label text-label-lg text-on-primary">عم أحمد</span>
+                <span class="user-meta-text font-body text-body-sm text-on-primary/75">مزارع موثق • الجيزة</span>
+              </div>
             </div>
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-primary">عم أحمد</span>
-              <span class="font-body text-body-sm text-on-primary/75">مزارع موثق • الجيزة</span>
-            </div>
+            <span class="px-md py-xs rounded-full bg-secondary/20 text-secondary font-label text-label-sm">نشط</span>
           </div>
-          <span class="px-md py-xs rounded-full bg-secondary/20 text-secondary font-label text-label-sm">نشط</span>
+          <div class="grid grid-cols-2 gap-sm pt-xs">
+            <button type="button" data-page="profile" class="page-switch-trigger flex items-center justify-center gap-xs px-md py-sm rounded-lg bg-on-primary/15 hover:bg-on-primary/25 text-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+              <span>الملف الشخصي</span>
+            </button>
+            <button type="button" class="logout-trigger flex items-center justify-center gap-xs px-md py-sm rounded-lg bg-error/25 hover:bg-error/40 text-white font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              <span>تسجيل الخروج</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Login Section (When Logged Out) -->
+        <div id="mobile-login-section" class="hidden pb-md mb-xs border-b border-on-primary/15">
+          <button type="button" data-page="auth" class="page-switch-trigger namaa-btn w-full flex items-center justify-center gap-sm px-lg py-md rounded-xl bg-surface-card text-primary font-label text-title-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
+            <span>تسجيل الدخول / إنشاء حساب</span>
+          </button>
         </div>
 
         <nav aria-label="قائمة الجوال" class="flex flex-col gap-xs">
@@ -404,7 +466,7 @@
                 زراعة ذكية ومستقبل أخضر لأرضك مع منصة نماء
               </h1>
               <p class="animate-fade-up-2 font-body text-body-lg text-on-primary/95 max-w-prose">
-                أهلاً بيك يا عم أحمد — كل اللي تحتاجه لإدارة أرضك ومحاصيلك، متابعة مواعيد الري، وبيع مخلفاتك الزراعية لأقرب مصنع في مكان واحد بسيط وسهل.
+                أهلاً بيك يا <span class="user-name-text">عم أحمد</span> — كل اللي تحتاجه لإدارة أرضك ومحاصيلك، متابعة مواعيد الري، وبيع مخلفاتك الزراعية لأقرب مصنع في مكان واحد بسيط وسهل.
               </p>
               <div class="animate-fade-up-3 flex flex-wrap items-center gap-lg pt-sm">
                 <button type="button" data-page="lands" class="page-switch-trigger namaa-btn namaa-gold-cta inline-flex items-center gap-sm bg-secondary hover:bg-secondary-container text-on-secondary px-2xl py-lg rounded-full font-label shadow-md">
@@ -1089,6 +1151,285 @@
       </section>
     </div>
 
+
+    <!-- ==================== 6. تسجيل الدخول وإنشاء حساب (AUTH) ==================== -->
+    <div id="page-auth" class="page-view">
+      <section class="living-hero text-on-primary relative overflow-hidden pt-28 pb-4xl sm:pt-32 lg:pt-36 min-h-[82vh] flex items-center">
+        <img
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+          alt="حقول زراعية"
+          onerror="this.style.display='none'"
+          class="hero-bg-zoom pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-35"
+        >
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0F3520]/95 via-[#1B5B38]/88 to-[#134429]/85"></div>
+
+        <div class="max-w-5xl w-full mx-auto px-lg sm:px-2xl relative z-10">
+          <div class="bg-surface-card text-on-surface rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-white/20">
+            <!-- Right Info Panel -->
+            <div class="lg:col-span-5 bg-primary text-on-primary p-2xl sm:p-3xl flex flex-col justify-between gap-2xl relative overflow-hidden">
+              <div class="flex flex-col gap-lg relative z-10">
+                <div class="flex items-center gap-md">
+                  <div class="w-12 h-12 rounded-lg bg-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
+                    <img src="logo.png" alt="شعار نماء" class="w-full h-full object-contain">
+                  </div>
+                  <span class="font-headline text-headline-md">نماء | NAMAA</span>
+                </div>
+                <h1 class="font-display text-display-lg-mobile sm:text-headline-lg text-on-primary">
+                  حسابك الزراعي الذكي في مكان واحد
+                </h1>
+                <p class="font-body text-body-md text-on-primary/85">
+                  سجّل دخولك لمتابعة مواعيد الري، توثيق أراضيك بالجمعية الزراعية، واستقبال عروض مصانع تدوير المخلفات مباشرة.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-md relative z-10">
+                <div class="flex items-center gap-md bg-on-primary/10 rounded-xl p-md">
+                  <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">verified_user</span>
+                  <span class="font-body text-body-md text-on-primary/95">حساب موثق ومرتبط بالجمعية الزراعية</span>
+                </div>
+                <div class="flex items-center gap-md bg-on-primary/10 rounded-xl p-md">
+                  <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">notifications_active</span>
+                  <span class="font-body text-body-md text-on-primary/95">تنبيهات فورية للري والطقس وأسعار السوق</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Interactive Forms Panel -->
+            <div class="lg:col-span-7 p-2xl sm:p-3xl flex flex-col gap-xl">
+              <!-- Switcher Tabs -->
+              <div class="grid grid-cols-2 gap-sm p-xs bg-surface-muted rounded-full border border-outline-variant" role="tablist">
+                <button id="auth-tab-login" type="button" role="tab" aria-selected="true" class="namaa-btn py-sm px-lg rounded-full bg-primary text-on-primary font-label text-title-md">
+                  تسجيل الدخول
+                </button>
+                <button id="auth-tab-register" type="button" role="tab" aria-selected="false" class="namaa-btn py-sm px-lg rounded-full text-on-surface-variant hover:text-on-surface font-label text-title-md">
+                  إنشاء حساب جديد
+                </button>
+              </div>
+
+              <!-- Login Form -->
+              <form id="login-form" class="flex flex-col gap-lg">
+                <div class="flex flex-col gap-xs">
+                  <label for="login-phone" class="font-label text-label-lg text-on-surface">رقم الموبايل أو الرقم القومي</label>
+                  <div class="relative">
+                    <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute top-1/2 -translate-y-1/2 right-3.5" aria-hidden="true">call</span>
+                    <input id="login-phone" type="text" value="01012345678" placeholder="010xxxxxxxx" class="w-full rounded-lg bg-surface-muted border border-outline-variant pr-11 pl-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary" required>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <label for="login-password" class="font-label text-label-lg text-on-surface">كلمة المرور</label>
+                    <button id="forgot-pass-btn" type="button" class="font-label text-label-sm text-primary hover:underline">نسيت كلمة المرور؟</button>
+                  </div>
+                  <div class="relative">
+                    <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute top-1/2 -translate-y-1/2 right-3.5" aria-hidden="true">lock</span>
+                    <input id="login-password" type="password" value="123456" placeholder="••••••••" class="w-full rounded-lg bg-surface-muted border border-outline-variant pr-11 pl-11 py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary" required>
+                    <button type="button" class="toggle-pass-btn absolute top-1/2 -translate-y-1/2 left-3.5 text-on-surface-variant hover:text-on-surface" data-target="login-password" aria-label="إظهار أو إخفاء كلمة المرور">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                </div>
+
+                <label class="inline-flex items-center gap-sm cursor-pointer select-none">
+                  <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface-variant">تذكرني على هذا الجهاز</span>
+                </label>
+
+                <button type="submit" class="namaa-btn namaa-gold-cta w-full bg-secondary hover:bg-secondary-container text-on-secondary py-md rounded-xl font-label text-title-md shadow-md">
+                  دخول إلى حسابي
+                </button>
+              </form>
+
+              <!-- Register Form (Hidden by default) -->
+              <form id="register-form" class="hidden flex-col gap-lg">
+                <div class="flex flex-col gap-xs">
+                  <label for="reg-name" class="font-label text-label-lg text-on-surface">الاسم بالكامل</label>
+                  <input id="reg-name" type="text" placeholder="مثال: الحاج محمود علي" class="w-full rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary" required>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <label for="reg-phone" class="font-label text-label-lg text-on-surface">رقم الموبايل</label>
+                    <input id="reg-phone" type="tel" placeholder="010xxxxxxxx" class="w-full rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary" required>
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <label for="reg-gov" class="font-label text-label-lg text-on-surface">المحافظة</label>
+                    <select id="reg-gov" class="w-full rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                      <option>الجيزة</option>
+                      <option>الغربية</option>
+                      <option>الشرقية</option>
+                      <option>الدقهلية</option>
+                      <option>المنوفية</option>
+                      <option>البحيرة</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="reg-password" class="font-label text-label-lg text-on-surface">كلمة المرور</label>
+                  <div class="relative">
+                    <input id="reg-password" type="password" placeholder="اختر كلمة مرور قوية" class="w-full rounded-lg bg-surface-muted border border-outline-variant pr-lg pl-11 py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary" required>
+                    <button type="button" class="toggle-pass-btn absolute top-1/2 -translate-y-1/2 left-3.5 text-on-surface-variant hover:text-on-surface" data-target="reg-password" aria-label="إظهار أو إخفاء كلمة المرور">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="namaa-btn w-full bg-primary hover:bg-primary-hover text-on-primary py-md rounded-xl font-label text-title-md shadow-md">
+                  إنشاء الحساب والدخول
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 7. الملف الشخصي وتعديل البيانات (PROFILE) ==================== -->
+    <div id="page-profile" class="page-view">
+      <section class="living-hero text-on-primary relative overflow-hidden pt-28 pb-4xl sm:pt-32 lg:pt-36">
+        <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-10 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
+        <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
+
+        <div class="max-w-7xl mx-auto px-2xl relative z-10 flex flex-wrap items-center justify-between gap-2xl">
+          <div class="animate-fade-up-1 flex items-center gap-xl">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-surface-card text-primary border-4 border-secondary flex items-center justify-center font-display text-display-lg shadow-lg shrink-0">
+              <span class="user-initial-text">أ</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h1 class="user-name-text font-display text-display-lg-mobile sm:text-display-lg text-on-primary">عم أحمد</h1>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                  <span>مزارع موثق</span>
+                </span>
+              </div>
+              <p class="user-meta-text font-body text-body-lg text-on-primary/90">مزارع موثق • الجيزة</p>
+              <p id="profile-hero-phone" class="font-mono text-body-md text-on-primary/80 tabular-nums">01012345678</p>
+            </div>
+          </div>
+
+          <button type="button" class="logout-trigger namaa-btn inline-flex items-center gap-sm bg-error/90 hover:bg-error text-on-error px-xl py-md rounded-xl font-label text-title-md shadow-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+            <span>تسجيل الخروج</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-2xl py-4xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+        <!-- Personal Info Edit Card -->
+        <div class="reveal lg:col-span-7 bg-surface-card border border-outline-variant rounded-2xl p-2xl sm:p-3xl flex flex-col gap-xl shadow-sm">
+          <div class="flex items-center gap-md border-b border-outline-variant pb-md">
+            <div class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person_edit</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">تعديل البيانات الشخصية</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">أي تعديل هنا هيظهر فوراً في حسابك على المنصة</p>
+            </div>
+          </div>
+
+          <form id="profile-form" class="flex flex-col gap-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label for="prof-name" class="font-label text-label-lg text-on-surface">الاسم بالكامل</label>
+                <input id="prof-name" type="text" value="عم أحمد" class="rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary" required>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="prof-phone" class="font-label text-label-lg text-on-surface">رقم الموبايل</label>
+                <input id="prof-phone" type="tel" value="01012345678" class="rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary" required>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label for="prof-gov" class="font-label text-label-lg text-on-surface">المحافظة</label>
+                <select id="prof-gov" class="rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option selected>الجيزة</option>
+                  <option>الغربية</option>
+                  <option>الشرقية</option>
+                  <option>الدقهلية</option>
+                  <option>المنوفية</option>
+                  <option>البحيرة</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="prof-assoc" class="font-label text-label-lg text-on-surface">الجمعية الزراعية</label>
+                <input id="prof-assoc" type="text" value="جمعية البدرشين الزراعية" class="rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="prof-bio" class="font-label text-label-lg text-on-surface">المحاصيل الأساسية</label>
+              <input id="prof-bio" type="text" value="قمح شتوي، برسيم، خضروات موسمية" class="rounded-lg bg-surface-muted border border-outline-variant px-lg py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <button type="submit" class="namaa-btn bg-primary hover:bg-primary-hover text-on-primary px-2xl py-md rounded-xl font-label text-title-md">
+                حفظ التعديلات
+              </button>
+              <button type="button" data-page="home" class="page-switch-trigger namaa-btn bg-surface-muted hover:bg-outline-variant/40 text-on-surface px-xl py-md rounded-xl font-label text-title-md">
+                الرجوع للرئيسية
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Security & Notification Preferences -->
+        <div class="lg:col-span-5 flex flex-col gap-2xl">
+          <!-- Password Change -->
+          <div class="reveal bg-surface-card border border-outline-variant rounded-2xl p-2xl flex flex-col gap-lg shadow-sm">
+            <div class="flex items-center gap-md border-b border-outline-variant pb-md">
+              <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock_reset</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-surface">الأمان وكلمة المرور</h2>
+            </div>
+
+            <form id="password-form" class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="old-pass" class="font-label text-label-md text-on-surface">كلمة المرور الحالية</label>
+                <input id="old-pass" type="password" placeholder="••••••••" class="rounded-lg bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="new-pass" class="font-label text-label-md text-on-surface">كلمة المرور الجديدة</label>
+                <input id="new-pass" type="password" placeholder="اكتب كلمة مرور جديدة" class="rounded-lg bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required>
+              </div>
+              <button type="submit" class="namaa-btn bg-secondary hover:bg-secondary-container text-on-secondary py-sm rounded-xl font-label text-label-lg">
+                تحديث كلمة المرور
+              </button>
+            </form>
+          </div>
+
+          <!-- Notification Toggles -->
+          <div class="reveal bg-surface-card border border-outline-variant rounded-2xl p-2xl flex flex-col gap-lg shadow-sm">
+            <h2 class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-md">إعدادات التنبيهات</h2>
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">تنبيهات مواعيد الري</p>
+                <p class="font-body text-body-sm text-on-surface-variant">إشعار قبل موعد فتح البوابة بـ 12 ساعة</p>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-outline text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">عروض مصانع المخلفات</p>
+                <p class="font-body text-body-sm text-on-surface-variant">تنبيه فوري عند وصول عرض شراء جديد</p>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-outline text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">تحذيرات الطقس الحار</p>
+                <p class="font-body text-body-sm text-on-surface-variant">نصائح للري في الأيام شديدة الحرارة</p>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded border-outline text-primary focus:ring-primary">
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- ==================== MODALS & TOAST ==================== -->
@@ -1278,7 +1619,9 @@
         lands: 'نماء | NAMAA — أراضي ومحاصيلي',
         irrigation: 'نماء | NAMAA — جدول الري والشكاوى',
         waste: 'نماء | NAMAA — بيع المخلفات الزراعية',
-        ask: 'نماء | NAMAA — اسأل نماء'
+        ask: 'نماء | NAMAA — اسأل نماء',
+        auth: 'نماء | NAMAA — تسجيل الدخول',
+        profile: 'نماء | NAMAA — الملف الشخصي'
       };
       let currentPageId = 'home';
 
@@ -1630,6 +1973,191 @@
         appendReply(val, reply);
         input.value = '';
       });
+      // 12. User State, Profile Dropdown, Auth & Profile Settings
+      const currentUser = {
+        isLoggedIn: true,
+        name: 'عم أحمد',
+        phone: '01012345678',
+        gov: 'الجيزة',
+        assoc: 'جمعية البدرشين الزراعية'
+      };
+
+      const headerProfileWrapper = document.getElementById('header-profile-wrapper');
+      const headerLoginBtn = document.getElementById('header-login-btn');
+      const mobileProfileSection = document.getElementById('mobile-profile-section');
+      const mobileLoginSection = document.getElementById('mobile-login-section');
+      const profileMenuBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const profileChevron = document.getElementById('profile-chevron');
+
+      function closeProfileDropdown() {
+        if (!profileDropdown) return;
+        profileDropdown.classList.add('hidden');
+        profileDropdown.classList.remove('flex', 'drawer-open');
+        if (profileMenuBtn) profileMenuBtn.setAttribute('aria-expanded', 'false');
+        if (profileChevron) profileChevron.style.transform = 'rotate(0deg)';
+      }
+
+      function syncUserUI() {
+        const initial = currentUser.name.trim().charAt(0) || 'أ';
+        document.querySelectorAll('.user-name-text').forEach(el => el.textContent = currentUser.name);
+        document.querySelectorAll('.user-initial-text').forEach(el => el.textContent = initial);
+        document.querySelectorAll('.user-meta-text').forEach(el => el.textContent = `مزارع موثق • ${currentUser.gov}`);
+        const heroPhone = document.getElementById('profile-hero-phone');
+        if (heroPhone) heroPhone.textContent = currentUser.phone;
+
+        // Sync Profile Form Inputs
+        const pName = document.getElementById('prof-name');
+        const pPhone = document.getElementById('prof-phone');
+        const pGov = document.getElementById('prof-gov');
+        const pAssoc = document.getElementById('prof-assoc');
+        if (pName) pName.value = currentUser.name;
+        if (pPhone) pPhone.value = currentUser.phone;
+        if (pGov) pGov.value = currentUser.gov;
+        if (pAssoc) pAssoc.value = currentUser.assoc;
+
+        // Toggle Logged In vs Logged Out UI in Header & Mobile Menu
+        if (currentUser.isLoggedIn) {
+          headerProfileWrapper.classList.remove('hidden');
+          headerProfileWrapper.classList.add('hidden', 'md:block');
+          headerLoginBtn.classList.add('hidden');
+          headerLoginBtn.classList.remove('inline-flex', 'md:inline-flex');
+          mobileProfileSection.classList.remove('hidden');
+          mobileLoginSection.classList.add('hidden');
+        } else {
+          headerProfileWrapper.classList.add('hidden');
+          headerProfileWrapper.classList.remove('md:block');
+          headerLoginBtn.classList.remove('hidden');
+          headerLoginBtn.classList.add('hidden', 'md:inline-flex');
+          mobileProfileSection.classList.add('hidden');
+          mobileLoginSection.classList.remove('hidden');
+          closeProfileDropdown();
+        }
+      }
+
+      if (profileMenuBtn && profileDropdown) {
+        profileMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', !isHidden);
+          profileDropdown.classList.toggle('flex', isHidden);
+          if (isHidden) {
+            profileDropdown.classList.add('drawer-open');
+            if (profileChevron) profileChevron.style.transform = 'rotate(180deg)';
+          } else {
+            profileDropdown.classList.remove('drawer-open');
+            if (profileChevron) profileChevron.style.transform = 'rotate(0deg)';
+          }
+          profileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!profileDropdown.contains(e.target) && !profileMenuBtn.contains(e.target)) {
+            closeProfileDropdown();
+          }
+        });
+      }
+
+      // Close profile dropdown whenever switching pages
+      document.querySelectorAll('.page-switch-trigger').forEach(btn => {
+        btn.addEventListener('click', closeProfileDropdown);
+      });
+
+      // Logout Handlers
+      document.querySelectorAll('.logout-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentUser.isLoggedIn = false;
+          syncUserUI();
+          closeMobileMenu();
+          switchPage('auth');
+          showToast('تم تسجيل الخروج بنجاح');
+        });
+      });
+
+      // Auth Page Tabs (Login vs Register)
+      const authTabLogin = document.getElementById('auth-tab-login');
+      const authTabRegister = document.getElementById('auth-tab-register');
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+
+      function setAuthTab(mode) {
+        if (mode === 'login') {
+          loginForm.classList.remove('hidden'); loginForm.classList.add('flex', 'animate-fade-up-1');
+          registerForm.classList.add('hidden'); registerForm.classList.remove('flex');
+          authTabLogin.className = 'namaa-btn py-sm px-lg rounded-full bg-primary text-on-primary font-label text-title-md';
+          authTabRegister.className = 'namaa-btn py-sm px-lg rounded-full text-on-surface-variant hover:text-on-surface font-label text-title-md';
+        } else {
+          registerForm.classList.remove('hidden'); registerForm.classList.add('flex', 'animate-fade-up-1');
+          loginForm.classList.add('hidden'); loginForm.classList.remove('flex');
+          authTabRegister.className = 'namaa-btn py-sm px-lg rounded-full bg-primary text-on-primary font-label text-title-md';
+          authTabLogin.className = 'namaa-btn py-sm px-lg rounded-full text-on-surface-variant hover:text-on-surface font-label text-title-md';
+        }
+      }
+      authTabLogin.addEventListener('click', () => setAuthTab('login'));
+      authTabRegister.addEventListener('click', () => setAuthTab('register'));
+
+      // Password Show/Hide Toggles
+      document.querySelectorAll('.toggle-pass-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.dataset.target);
+          if (!inp) return;
+          const isPass = inp.type === 'password';
+          inp.type = isPass ? 'text' : 'password';
+          btn.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      document.getElementById('forgot-pass-btn').addEventListener('click', () => {
+        showToast('تم إرسال كود استعادة كلمة المرور على رقم موبايلك ✓');
+      });
+
+      // Login Form Submit
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('login-phone').value.trim();
+        if (phone) currentUser.phone = phone;
+        currentUser.isLoggedIn = true;
+        syncUserUI();
+        switchPage('home');
+        showToast(`أهلاً بيك يا ${currentUser.name} ✓`);
+      });
+
+      // Register Form Submit
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const gov = document.getElementById('reg-gov').value;
+        if (name) currentUser.name = name;
+        if (phone) currentUser.phone = phone;
+        currentUser.gov = gov;
+        currentUser.isLoggedIn = true;
+        syncUserUI();
+        e.target.reset();
+        switchPage('home');
+        showToast(`تم إنشاء حسابك بنجاح! أهلاً يا ${currentUser.name} ✓`);
+      });
+
+      // Profile Form Submit
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        currentUser.name = document.getElementById('prof-name').value.trim() || currentUser.name;
+        currentUser.phone = document.getElementById('prof-phone').value.trim() || currentUser.phone;
+        currentUser.gov = document.getElementById('prof-gov').value;
+        currentUser.assoc = document.getElementById('prof-assoc').value.trim();
+        syncUserUI();
+        showToast('تم حفظ تعديلات الملف الشخصي بنجاح ✓');
+      });
+
+      // Password Update Form Submit
+      document.getElementById('password-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('تم تحديث كلمة المرور بنجاح ✓');
+      });
+
+      // Initialize UI state
+      syncUserUI();
     });
   </script>
 </body>
