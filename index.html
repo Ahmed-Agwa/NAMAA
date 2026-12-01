@@ -188,6 +188,21 @@
     .nav-link:hover::after { transform: scaleX(1); }
     .navbar-scrolled { box-shadow: 0 12px 28px -6px rgba(19, 30, 24, 0.26); }
 
+
+    @keyframes slow-zoom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .hero-bg-zoom {
+      animation: slow-zoom 18s ease-in-out infinite;
+    }
+    .eco-photo-card:hover .eco-photo-img {
+      transform: scale(1.08);
+    }
+    .eco-photo-img {
+      transition: transform 0.5s cubic-bezier(0.2, 0, 0, 1);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .living-hero, .hero-particle-1, .hero-particle-2, .hero-particle-3, .animate-wheat-sway, .animate-fade-up-1, .animate-fade-up-2, .animate-fade-up-3, .animate-calm-pulse, .animate-breathe-glow, .namaa-gold-cta::before, .page-view.active-page { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -295,40 +310,48 @@
 
     <!-- ==================== 1. الرئيسية (HOME) ==================== -->
     <div id="page-home" class="page-view active-page">
+      <!-- Photographic Agricultural Hero Section -->
       <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+        <!-- Real Agricultural Background Photo with Subtle Zoom -->
+        <img
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+          alt="حقول زراعية خضراء عند الشروق"
+          onerror="this.style.display='none'"
+          class="hero-bg-zoom pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-55"
+        >
+        <!-- Rich Forest Green & Warm Sunlight Overlay for Crisp Readability -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0F3520]/92 via-[#1B5B38]/82 to-[#134429]/65"></div>
+
         <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-10 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
         <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute top-28 left-1/4 w-3 h-3 rounded-full bg-on-primary/30"></span>
         <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute bottom-16 right-1/3 w-5 h-5 rounded-full bg-secondary/25"></span>
-        <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
-          <path d="M60 112V28M60 46C52 42 48 34 50 26C56 28 60 36 60 46ZM60 46C68 42 72 34 70 26C64 28 60 36 60 46ZM60 66C52 62 48 54 50 46C56 48 60 56 60 66ZM60 66C68 62 72 54 70 46C64 48 60 56 60 66Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
 
         <div class="max-w-7xl mx-auto px-2xl relative z-10 flex flex-col gap-2xl">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
             <div class="lg:col-span-7 flex flex-col gap-xl">
-              <span class="animate-fade-up-1 inline-flex items-center gap-sm self-start px-lg py-xs rounded-full bg-secondary-container text-on-secondary-container font-label">
-                <span class="animate-calm-pulse w-2.5 h-2.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+              <span class="animate-fade-up-1 inline-flex items-center gap-sm self-start px-lg py-xs rounded-full bg-on-primary/15 backdrop-blur-md border border-on-primary/25 text-on-primary font-label">
+                <span class="animate-calm-pulse w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
                 <span class="text-label-lg">حالة اليوم: طقس دافئ 38°م • ري أرض القمح غداً 6 صباحاً</span>
               </span>
-              <h1 class="animate-fade-up-2 font-display text-display-lg text-on-primary text-balance">
-                أهلاً بيك يا عم أحمد في منصة نماء
+              <h1 class="animate-fade-up-2 font-display text-display-lg text-on-primary text-balance drop-shadow-sm">
+                زراعة ذكية ومستقبل أخضر لأرضك مع منصة نماء
               </h1>
-              <p class="animate-fade-up-2 font-body text-body-lg text-on-primary/90 max-w-prose">
-                كل اللي تحتاجه لإدارة أرضك ومحاصيلك، متابعة مواعيد الري، وبيع مخلفاتك الزراعية لأقرب مصنع في مكان واحد بسيط وسهل.
+              <p class="animate-fade-up-2 font-body text-body-lg text-on-primary/95 max-w-prose">
+                أهلاً بيك يا عم أحمد — كل اللي تحتاجه لإدارة أرضك ومحاصيلك، متابعة مواعيد الري، وبيع مخلفاتك الزراعية لأقرب مصنع في مكان واحد بسيط وسهل.
               </p>
               <div class="animate-fade-up-3 flex flex-wrap items-center gap-lg pt-sm">
-                <button type="button" data-page="lands" class="page-switch-trigger namaa-btn namaa-gold-cta inline-flex items-center gap-sm bg-secondary hover:bg-secondary-container text-on-secondary px-2xl py-lg rounded-md font-label">
+                <button type="button" data-page="lands" class="page-switch-trigger namaa-btn namaa-gold-cta inline-flex items-center gap-sm bg-secondary hover:bg-secondary-container text-on-secondary px-2xl py-lg rounded-full font-label shadow-md">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
                   <span class="text-title-md">تابع أراضيك ومحاصيلك</span>
                 </button>
-                <button type="button" data-page="waste" class="page-switch-trigger namaa-btn inline-flex items-center gap-sm bg-on-primary/15 hover:bg-on-primary/25 text-on-primary px-2xl py-lg rounded-md font-label">
+                <button type="button" data-page="waste" class="page-switch-trigger namaa-btn inline-flex items-center gap-sm bg-on-primary/15 hover:bg-on-primary/25 backdrop-blur-md border border-on-primary/30 text-on-primary px-2xl py-lg rounded-full font-label">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
                   <span class="text-title-md">اعرض مخلفات للبيع</span>
                 </button>
               </div>
             </div>
 
-            <div class="animate-fade-up-3 lg:col-span-5 bg-surface-card text-on-surface rounded-xl p-2xl flex flex-col gap-xl shadow-md">
+            <div class="animate-fade-up-3 lg:col-span-5 bg-surface-card/95 backdrop-blur-md text-on-surface rounded-xl p-2xl flex flex-col gap-xl shadow-xl border border-white/40">
               <div class="flex items-center justify-between gap-md pb-md border-b border-outline-variant">
                 <h2 class="font-headline text-headline-md text-on-surface">ملخص يومك الزراعي</h2>
                 <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label">
@@ -361,7 +384,7 @@
 
           <!-- Live Stats Strip -->
           <div class="animate-fade-up-3 grid grid-cols-1 md:grid-cols-3 gap-lg pt-md">
-            <div class="bg-surface-card text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-sm">
+            <div class="bg-surface-card/95 backdrop-blur-md text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-md">
               <div class="flex flex-col gap-xs">
                 <span class="font-label text-label-lg text-on-surface-variant">أراضيك الموثقة</span>
                 <span class="font-headline text-headline-lg text-primary tabular-nums"><span class="live-counter" data-target="3">0</span> أراضي</span>
@@ -370,7 +393,7 @@
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
               </div>
             </div>
-            <div class="bg-surface-card text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-sm">
+            <div class="bg-surface-card/95 backdrop-blur-md text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-md">
               <div class="flex flex-col gap-xs">
                 <span class="font-label text-label-lg text-on-surface-variant">موعد الري القادم خلال</span>
                 <span class="live-irrigation-countdown font-mono text-headline-lg text-tertiary tabular-nums">14:22:45</span>
@@ -379,7 +402,7 @@
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">schedule</span>
               </div>
             </div>
-            <div class="bg-surface-card text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-sm">
+            <div class="bg-surface-card/95 backdrop-blur-md text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-md">
               <div class="flex flex-col gap-xs">
                 <span class="font-label text-label-lg text-on-surface-variant">عروض شراء جديدة</span>
                 <span class="font-headline text-headline-lg text-on-secondary-container tabular-nums"><span class="live-counter" data-target="2">0</span> عروض</span>
@@ -389,6 +412,102 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Visual Agricultural Services Showcase (Ecoland-inspired Green-Framed Photo Cards) -->
+      <section id="eco-services-showcase" class="max-w-7xl mx-auto px-2xl pt-4xl pb-xl flex flex-col gap-2xl">
+        <header class="reveal flex flex-wrap items-end justify-between gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span class="inline-flex items-center gap-xs self-start px-lg py-xs rounded-full bg-surface-card border border-outline-variant text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">agriculture</span>
+              <span>خدماتنا الزراعية</span>
+            </span>
+            <h2 class="font-headline text-headline-lg sm:text-display-lg-mobile text-on-surface">
+              نقدّم حلولاً زراعية متكاملة لأرضك ومحصولك
+            </h2>
+          </div>
+          <button type="button" data-page="lands" class="page-switch-trigger namaa-btn inline-flex items-center gap-sm px-xl py-sm rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            <span>استكشف كل الخدمات</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2xl items-stretch">
+          <!-- Photo Card 1: Crops & Lands -->
+          <button type="button" data-page="lands" class="page-switch-trigger eco-photo-card reveal text-right group bg-surface-card border-2 border-primary rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col">
+            <div class="relative h-56 w-full overflow-hidden bg-primary">
+              <img
+                src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80"
+                alt="حقول القمح والمحاصيل الزراعية"
+                onerror="this.style.display='none'"
+                class="eco-photo-img w-full h-full object-cover"
+              >
+              <span class="absolute top-3 right-3 px-md py-xs rounded-full bg-primary/90 backdrop-blur-sm text-on-primary font-label text-label-sm">
+                إدارة الأراضي
+              </span>
+            </div>
+            <div class="p-xl flex flex-col gap-sm flex-1 justify-between">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">توثيق الأراضي ومتابعة المحاصيل</h3>
+                <p class="font-body text-body-md text-on-surface-variant">سجّل أراضيك في الجمعية الزراعية وتابع حالة القمح والبرسيم والخضروات بسهولة.</p>
+              </div>
+              <span class="inline-flex items-center gap-xs font-label text-label-lg text-primary pt-sm">
+                <span>افتح أراضي ومحاصيلي</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Photo Card 2: Smart Irrigation -->
+          <button type="button" data-page="irrigation" class="page-switch-trigger eco-photo-card reveal text-right group bg-surface-card border-2 border-primary rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col">
+            <div class="relative h-56 w-full overflow-hidden bg-tertiary">
+              <img
+                src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80"
+                alt="أراضي زراعية خضراء ومواعيد الري"
+                onerror="this.style.display='none'"
+                class="eco-photo-img w-full h-full object-cover"
+              >
+              <span class="absolute top-3 right-3 px-md py-xs rounded-full bg-tertiary/90 backdrop-blur-sm text-on-tertiary font-label text-label-sm">
+                الري الذكي
+              </span>
+            </div>
+            <div class="p-xl flex flex-col gap-sm flex-1 justify-between">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">جداول الري وتنبيهات المياه</h3>
+                <p class="font-body text-body-md text-on-surface-variant">تابع مواعيد فتح بوابات الترع وعداد الري القادم وقدّم شكاوى المياه فوراً.</p>
+              </div>
+              <span class="inline-flex items-center gap-xs font-label text-label-lg text-primary pt-sm">
+                <span>افتح جدول الري</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Photo Card 3: Agricultural Waste Recycling -->
+          <button type="button" data-page="waste" class="page-switch-trigger eco-photo-card reveal text-right group bg-surface-card border-2 border-primary rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col">
+            <div class="relative h-56 w-full overflow-hidden bg-secondary">
+              <img
+                src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80"
+                alt="حصاد وتدوير المخلفات الزراعية"
+                onerror="this.style.display='none'"
+                class="eco-photo-img w-full h-full object-cover"
+              >
+              <span class="absolute top-3 right-3 px-md py-xs rounded-full bg-secondary/95 backdrop-blur-sm text-on-secondary font-label text-label-sm">
+                دخل إضافي
+              </span>
+            </div>
+            <div class="p-xl flex flex-col gap-sm flex-1 justify-between">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">بيع وتدوير المخلفات الزراعية</h3>
+                <p class="font-body text-body-md text-on-surface-variant">حوّل قش الأرز وحطب الذرة لربح مباشر من خلال عروض مصانع التدوير.</p>
+              </div>
+              <span class="inline-flex items-center gap-xs font-label text-label-lg text-primary pt-sm">
+                <span>افتح سوق المخلفات</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </span>
+            </div>
+          </button>
         </div>
       </section>
 
