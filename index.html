@@ -187,6 +187,18 @@
     }
     .nav-link:hover::after { transform: scaleX(1); }
     .navbar-scrolled { box-shadow: 0 12px 28px -6px rgba(19, 30, 24, 0.26); }
+    #top-navbar {
+      background-color: rgba(27, 91, 56, 0);
+      border-bottom: 1px solid rgba(255, 255, 255, 0);
+      transition: background-color 120ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+    }
+    @keyframes mobile-menu-in {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-menu-open {
+      animation: mobile-menu-in 0.22s cubic-bezier(0.2, 0, 0, 1) both;
+    }
 
 
     @keyframes slow-zoom {
@@ -213,41 +225,42 @@
 </head>
 <body class="bg-surface text-on-surface font-body antialiased flex flex-col min-h-screen">
 
-  <!-- Sticky Top Navigation Bar -->
-  <header id="top-navbar" class="sticky top-0 z-30 bg-primary text-on-primary border-b border-on-primary/15 transition-shadow duration-surface-enter">
-    <div class="max-w-7xl mx-auto px-2xl py-lg flex flex-wrap items-center justify-between gap-lg">
-      <!-- Brand Logo -->
-      <button type="button" data-page="home" class="page-switch-trigger flex items-center gap-md shrink-0 text-right">
-        <div class="w-11 h-11 rounded-md bg-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
+  <!-- Transparent-to-Solid Responsive Fixed Navigation Bar -->
+  <header id="top-navbar" class="fixed top-0 inset-x-0 z-40 text-on-primary">
+    <div class="max-w-7xl mx-auto px-lg sm:px-2xl py-md sm:py-lg flex items-center justify-between gap-md">
+      <!-- Right: Brand Logo -->
+      <button type="button" data-page="home" class="page-switch-trigger flex items-center gap-sm sm:gap-md shrink-0 text-right">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-md bg-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
           <!-- حط مسار أو اسم صورة اللوجو هنا -->
           <img src="logo.png" alt="شعار نماء" class="w-full h-full object-contain">
         </div>
-        <span class="font-headline text-headline-md text-on-primary">نماء | NAMAA</span>
+        <span class="font-headline text-title-lg sm:text-headline-md text-on-primary drop-shadow-sm">نماء | NAMAA</span>
       </button>
 
-      <!-- Main Navigation Tabs -->
-      <nav aria-label="التنقل الرئيسي" class="flex flex-wrap items-center justify-center gap-xs">
+      <!-- Center: Desktop Navigation Tabs (Hidden on Phone & Tablet) -->
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center justify-center gap-xs">
         <button type="button" data-page="home" class="main-nav-tab page-switch-trigger px-lg py-sm rounded-full bg-surface-card text-primary font-label transition-colors duration-state-change">
           <span class="text-label-lg">الرئيسية</span>
         </button>
-        <button type="button" data-page="lands" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+        <button type="button" data-page="lands" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/95 hover:bg-on-primary/15 font-label transition-colors duration-state-change">
           <span class="text-label-lg">أراضي ومحاصيلي</span>
         </button>
-        <button type="button" data-page="irrigation" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+        <button type="button" data-page="irrigation" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/95 hover:bg-on-primary/15 font-label transition-colors duration-state-change">
           <span class="text-label-lg">جدول الري</span>
         </button>
-        <button type="button" data-page="waste" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+        <button type="button" data-page="waste" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/95 hover:bg-on-primary/15 font-label transition-colors duration-state-change">
           <span class="text-label-lg">بيع المخلفات</span>
         </button>
-        <button type="button" data-page="ask" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+        <button type="button" data-page="ask" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/95 hover:bg-on-primary/15 font-label transition-colors duration-state-change">
           <span class="text-label-lg">اسأل نماء</span>
         </button>
       </nav>
 
-      <!-- Notifications, Profile, Ask CTA -->
-      <div class="flex items-center gap-md shrink-0 relative">
+      <!-- Left: Notifications, Profile, Ask CTA & Mobile Hamburger Button -->
+      <div class="flex items-center gap-sm sm:gap-md shrink-0 relative">
+        <!-- Notifications Bell -->
         <div class="relative inline-flex">
-          <button id="notif-bell-btn" type="button" aria-label="الإشعارات" aria-expanded="false" class="namaa-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-on-primary/10 hover:bg-on-primary/20 text-on-primary">
+          <button id="notif-bell-btn" type="button" aria-label="الإشعارات" aria-expanded="false" class="namaa-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-on-primary/15 hover:bg-on-primary/25 backdrop-blur-sm text-on-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
           </button>
           <span id="notif-badge" style="position: absolute; top: -4px; right: -4px; z-index: 10;" class="animate-calm-pulse pointer-events-none inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-secondary text-on-secondary font-label tabular-nums shadow-sm">
@@ -256,7 +269,7 @@
         </div>
 
         <!-- Notifications Drawer -->
-        <div id="notif-dropdown" class="hidden absolute top-14 left-0 w-80 sm:w-96 bg-surface-card text-on-surface border border-outline-variant rounded-xl shadow-lg p-lg flex-col gap-md z-40">
+        <div id="notif-dropdown" class="hidden absolute top-14 left-0 w-72 sm:w-96 bg-surface-card text-on-surface border border-outline-variant rounded-xl shadow-lg p-lg flex-col gap-md z-50">
           <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
             <span class="font-title text-title-md text-on-surface">الإشعارات</span>
             <button id="mark-read-btn" type="button" class="font-label text-label-sm text-primary hover:underline">تحديد الكل كمقروء</button>
@@ -291,16 +304,70 @@
           </div>
         </div>
 
-        <div class="hidden sm:flex items-center gap-sm px-md py-xs rounded-full bg-on-primary/10">
+        <!-- Profile Pill (Tablet & Desktop) -->
+        <div class="hidden md:flex items-center gap-sm px-md py-xs rounded-full bg-on-primary/15 backdrop-blur-sm">
           <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline">
             <span class="text-label-lg">أ</span>
           </div>
           <span class="font-label text-label-lg text-on-primary">عم أحمد</span>
         </div>
 
-        <button type="button" data-page="ask" class="page-switch-trigger namaa-btn namaa-gold-cta animate-breathe-glow inline-flex items-center gap-xs bg-secondary hover:bg-secondary-container text-on-secondary px-lg py-sm rounded-full font-label">
+        <!-- Ask Namaa CTA (Desktop & Tablet) -->
+        <button type="button" data-page="ask" class="page-switch-trigger hidden sm:inline-flex namaa-btn namaa-gold-cta animate-breathe-glow items-center gap-xs bg-secondary hover:bg-secondary-container text-on-secondary px-lg py-sm rounded-full font-label">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
           <span class="text-label-lg">اسأل نماء</span>
+        </button>
+
+        <!-- Mobile & Tablet Hamburger Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu-dropdown" class="lg:hidden namaa-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-on-primary/15 hover:bg-on-primary/25 backdrop-blur-sm text-on-primary border border-on-primary/20">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Dropdown Menu -->
+    <div id="mobile-menu-dropdown" class="hidden lg:hidden bg-[#164C2F]/95 backdrop-blur-md border-t border-on-primary/15 shadow-xl">
+      <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col gap-sm">
+        <!-- Mobile User Profile Header -->
+        <div class="md:hidden flex items-center justify-between pb-md mb-xs border-b border-on-primary/15">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline">
+              <span class="text-label-lg">أ</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-primary">عم أحمد</span>
+              <span class="font-body text-body-sm text-on-primary/75">مزارع موثق • الجيزة</span>
+            </div>
+          </div>
+          <span class="px-md py-xs rounded-full bg-secondary/20 text-secondary font-label text-label-sm">نشط</span>
+        </div>
+
+        <nav aria-label="قائمة الجوال" class="flex flex-col gap-xs">
+          <button type="button" data-page="home" class="mobile-nav-tab page-switch-trigger w-full flex items-center gap-md px-lg py-md rounded-xl bg-surface-card text-primary font-label text-right transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span class="text-title-md">الرئيسية</span>
+          </button>
+          <button type="button" data-page="lands" class="mobile-nav-tab page-switch-trigger w-full flex items-center gap-md px-lg py-md rounded-xl text-on-primary/90 hover:bg-on-primary/10 font-label text-right transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+            <span class="text-title-md">أراضي ومحاصيلي</span>
+          </button>
+          <button type="button" data-page="irrigation" class="mobile-nav-tab page-switch-trigger w-full flex items-center gap-md px-lg py-md rounded-xl text-on-primary/90 hover:bg-on-primary/10 font-label text-right transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+            <span class="text-title-md">جدول الري</span>
+          </button>
+          <button type="button" data-page="waste" class="mobile-nav-tab page-switch-trigger w-full flex items-center gap-md px-lg py-md rounded-xl text-on-primary/90 hover:bg-on-primary/10 font-label text-right transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="text-title-md">بيع المخلفات</span>
+          </button>
+          <button type="button" data-page="ask" class="mobile-nav-tab page-switch-trigger w-full flex items-center gap-md px-lg py-md rounded-xl text-on-primary/90 hover:bg-on-primary/10 font-label text-right transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+            <span class="text-title-md">اسأل نماء</span>
+          </button>
+        </nav>
+
+        <button type="button" data-page="ask" class="sm:hidden mt-xs page-switch-trigger namaa-btn namaa-gold-cta w-full inline-flex items-center justify-center gap-sm bg-secondary hover:bg-secondary-container text-on-secondary px-lg py-md rounded-xl font-label">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+          <span class="text-title-md">تحدث مع مساعد نماء الذكي</span>
         </button>
       </div>
     </div>
@@ -311,7 +378,7 @@
     <!-- ==================== 1. الرئيسية (HOME) ==================== -->
     <div id="page-home" class="page-view active-page">
       <!-- Photographic Agricultural Hero Section -->
-      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+      <section class="living-hero text-on-primary relative overflow-hidden pt-28 pb-4xl sm:pt-32 lg:pt-36">
         <!-- Real Agricultural Background Photo with Subtle Zoom -->
         <img
           src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
@@ -621,7 +688,7 @@
 
     <!-- ==================== 2. أراضي ومحاصيلي (MY LANDS) ==================== -->
     <div id="page-lands" class="page-view">
-      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+      <section class="living-hero text-on-primary relative overflow-hidden pt-28 pb-4xl sm:pt-32 lg:pt-36">
         <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
         <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
         <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
@@ -712,7 +779,7 @@
 
     <!-- ==================== 3. جدول الري والشكاوى (IRRIGATION) ==================== -->
     <div id="page-irrigation" class="page-view">
-      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+      <section class="living-hero text-on-primary relative overflow-hidden pt-28 pb-4xl sm:pt-32 lg:pt-36">
         <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
         <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
         <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
@@ -810,7 +877,7 @@
 
     <!-- ==================== 4. بيع المخلفات الزراعية (WASTE) ==================== -->
     <div id="page-waste" class="page-view">
-      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+      <section class="living-hero text-on-primary relative overflow-hidden pt-28 pb-4xl sm:pt-32 lg:pt-36">
         <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
         <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
         <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
@@ -934,7 +1001,7 @@
 
     <!-- ==================== 5. اسأل نماء (ASK NAMAA) ==================== -->
     <div id="page-ask" class="page-view">
-      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+      <section class="living-hero text-on-primary relative overflow-hidden pt-28 pb-4xl sm:pt-32 lg:pt-36">
         <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
         <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
         <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
@@ -1157,6 +1224,55 @@
       // 1. Unified Page Tab Switching with Smooth Animation
       const pages = document.querySelectorAll('.page-view');
       const navTabs = document.querySelectorAll('.main-nav-tab');
+      const mobileNavTabs = document.querySelectorAll('.mobile-nav-tab');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenuDropdown = document.getElementById('mobile-menu-dropdown');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+      const navbar = document.getElementById('top-navbar');
+      let isMobileMenuOpen = false;
+
+      function updateNavbarAppearance() {
+        const scrollProgress = Math.min(window.scrollY / 140, 1);
+        const effective = isMobileMenuOpen ? Math.max(scrollProgress, 0.96) : scrollProgress;
+        navbar.style.backgroundColor = `rgba(27, 91, 56, ${(effective * 0.96).toFixed(3)})`;
+        navbar.style.backdropFilter = effective > 0.04 ? `blur(${(effective * 12).toFixed(1)}px)` : 'none';
+        navbar.style.webkitBackdropFilter = effective > 0.04 ? `blur(${(effective * 12).toFixed(1)}px)` : 'none';
+        navbar.style.borderBottomColor = `rgba(255, 255, 255, ${(effective * 0.16).toFixed(3)})`;
+        navbar.style.boxShadow = effective > 0.08 ? `0 12px 28px -6px rgba(19, 30, 24, ${(effective * 0.28).toFixed(3)})` : 'none';
+      }
+
+      function closeMobileMenu() {
+        if (!isMobileMenuOpen) return;
+        isMobileMenuOpen = false;
+        mobileMenuDropdown.classList.add('hidden');
+        mobileMenuDropdown.classList.remove('mobile-menu-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuIcon.textContent = 'menu';
+        updateNavbarAppearance();
+      }
+
+      if (mobileMenuBtn && mobileMenuDropdown) {
+        mobileMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          isMobileMenuOpen = !isMobileMenuOpen;
+          mobileMenuDropdown.classList.toggle('hidden', !isMobileMenuOpen);
+          if (isMobileMenuOpen) mobileMenuDropdown.classList.add('mobile-menu-open');
+          else mobileMenuDropdown.classList.remove('mobile-menu-open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isMobileMenuOpen));
+          mobileMenuIcon.textContent = isMobileMenuOpen ? 'close' : 'menu';
+          updateNavbarAppearance();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (isMobileMenuOpen && !mobileMenuDropdown.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            closeMobileMenu();
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 1024 && isMobileMenuOpen) closeMobileMenu();
+        });
+      }
       const pageTitles = {
         home: 'نماء | NAMAA — الصفحة الرئيسية',
         lands: 'نماء | NAMAA — أراضي ومحاصيلي',
@@ -1183,17 +1299,31 @@
         const nextEl = document.getElementById(`page-${targetPage}`);
         if (!nextEl) return;
 
-        // Update active tab styling in header
+        // Update active tab styling in desktop header
         navTabs.forEach(tab => {
           const isActive = tab.dataset.page === targetPage;
           if (isActive) {
             tab.classList.add('bg-surface-card', 'text-primary');
-            tab.classList.remove('nav-link', 'text-on-primary/90', 'hover:bg-on-primary/10');
+            tab.classList.remove('nav-link', 'text-on-primary/95', 'hover:bg-on-primary/15');
           } else {
             tab.classList.remove('bg-surface-card', 'text-primary');
-            tab.classList.add('nav-link', 'text-on-primary/90', 'hover:bg-on-primary/10');
+            tab.classList.add('nav-link', 'text-on-primary/95', 'hover:bg-on-primary/15');
           }
         });
+
+        // Update active tab styling in mobile dropdown menu
+        mobileNavTabs.forEach(tab => {
+          const isActive = tab.dataset.page === targetPage;
+          if (isActive) {
+            tab.classList.add('bg-surface-card', 'text-primary');
+            tab.classList.remove('text-on-primary/90', 'hover:bg-on-primary/10');
+          } else {
+            tab.classList.remove('bg-surface-card', 'text-primary');
+            tab.classList.add('text-on-primary/90', 'hover:bg-on-primary/10');
+          }
+        });
+
+        closeMobileMenu();
 
         // Animate out current page, then animate in next page
         if (currentEl) {
@@ -1210,17 +1340,18 @@
       }
 
       document.querySelectorAll('.page-switch-trigger').forEach(btn => {
-        btn.addEventListener('click', () => switchPage(btn.dataset.page));
+        btn.addEventListener('click', () => {
+          closeMobileMenu();
+          switchPage(btn.dataset.page);
+        });
       });
 
       // Trigger initial reveals on Home
       triggerRevealsIn(document.getElementById('page-home'));
 
-      // 2. Sticky Navbar Scroll Shadow
-      const navbar = document.getElementById('top-navbar');
-      window.addEventListener('scroll', () => {
-        navbar.classList.toggle('navbar-scrolled', window.scrollY > 12);
-      }, { passive: true });
+      // 2. Gradual Transparent-to-Solid Navbar on Scroll
+      updateNavbarAppearance();
+      window.addEventListener('scroll', updateNavbarAppearance, { passive: true });
 
       // 3. Button Ripple Effect
       document.addEventListener('click', (e) => {
